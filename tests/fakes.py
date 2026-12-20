@@ -93,6 +93,13 @@ class ModeloFalso(BaseLlm):
             else:
                 yield _chamada("consultar_minhas_reservas")
             return
+        if self.agente == "visitantes":
+            if "libera" in usuario.lower():
+                nome = re.search(r"entrada d[aoe] (.+?) no dia", usuario).group(1)
+                yield _chamada("autorizar_visitante", nome=nome, data=DATA.findall(usuario)[0])
+            else:
+                yield _chamada("consultar_meus_visitantes")
+            return
         yield _texto("sem script")
 
 

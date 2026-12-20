@@ -20,8 +20,9 @@ def estado(tmp_path, monkeypatch):
 
 def _raiz_falsa():
     """Mesma topologia, modelo falso por agente."""
-    raiz = agentes.construir(ModeloFalso(agente="reservas"))
-    raiz.model = ModeloFalso(agente="aurora")
+    raiz = agentes.construir(ModeloFalso(agente="aurora"))
+    for sub in raiz.sub_agents:
+        sub.model = ModeloFalso(agente=sub.name)
     return raiz
 
 
