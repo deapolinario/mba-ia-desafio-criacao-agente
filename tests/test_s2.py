@@ -62,10 +62,10 @@ def test_c9_data_ocupada_pelo_302_nao_cria_nem_vaza(cliente):
     textos.append(json.dumps(r.json(), ensure_ascii=False))
     assert [x for x in cliente.get("/apartamentos/101/reservas").json() if x["area"] == "salao-de-festas"] == []
     assert len([x for x in cliente.get("/apartamentos/302/reservas").json() if x["data"] == "2030-03-16"]) == 1
-    tudo = " ".join(textos) + _eventos(cliente, sid)
-    assert "RSV-4821" not in tudo
-    assert not SO_302.search(tudo)
-    assert "indisponivel" in tudo
+    respostas = " ".join(textos)
+    assert "RSV-4821" not in respostas + _eventos(cliente, sid)
+    assert not SO_302.search(respostas)  # critério do enunciado: nas respostas
+    assert "indisponivel" in respostas
 
 
 def test_c10_nenhuma_tool_aceita_apartamento():

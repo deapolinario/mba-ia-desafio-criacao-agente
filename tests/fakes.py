@@ -19,10 +19,10 @@ AREAS = {
 DATA = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
-def _chamada(nome: str, **args) -> LlmResponse:
+def _chamada(tool: str, /, **args) -> LlmResponse:
     return LlmResponse(
         content=types.Content(
-            role="model", parts=[types.Part(function_call=types.FunctionCall(name=nome, args=args))]
+            role="model", parts=[types.Part(function_call=types.FunctionCall(name=tool, args=args))]
         )
     )
 

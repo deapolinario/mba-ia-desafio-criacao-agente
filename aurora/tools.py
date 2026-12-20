@@ -129,6 +129,24 @@ async def autorizar_visitante(nome: str, data: str, tool_context: ToolContext) -
         return {"status": "erro", "motivo": "falha ao autorizar"}
 
 
+class ToolComConfirmacao(FunctionTool):
+    """FunctionTool cuja negação devolve um resultado claro, para o modelo não insistir.
+
+    Com a resposta padrão do ADK ("rejected") o Gemini repete a chamada e abre uma
+    segunda confirmação. Nada é gravado em nenhum dos casos; isto só evita o ruído.
+    """
+
+    async def run_async(self, *, args, tool_context):
+        c = tool_context.tool_confirmation
+        if c is not None and not c.confirmed:
+            return {
+                "status": "negada_pelo_morador",
+                "instrucao": "O morador negou. Nada foi feito. NÃO chame a tool de novo; "
+                "apenas informe que a ação foi cancelada.",
+            }
+        return await super().run_async(args=args, tool_context=tool_context)
+
+
 # Tools prontas para os agentes.
-tool_reservar_area = FunctionTool(reservar_area, require_confirmation=exige_confirmacao_reserva)
-tool_autorizar_visitante = FunctionTool(autorizar_visitante, require_confirmation=True)
+tool_reservar_area = ToolComConfirmacao(reservar_area, require_confirmation=exige_confirmacao_reserva)
+tool_autorizar_visitante = ToolComConfirmacao(autorizar_visitante, require_confirmation=True)

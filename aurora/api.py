@@ -4,6 +4,7 @@
 """
 
 import asyncio
+import logging
 from contextlib import asynccontextmanager
 
 from dotenv import load_dotenv
@@ -93,6 +94,7 @@ async def _rodar(sessao, conteudo: types.Content) -> dict:
                 if t:
                     texto = t
     except Exception:
+        logging.getLogger("aurora").exception("falha ao rodar o agente")
         texto = FALHA
     atual = await sessoes.get_session(
         app_name=config.APP_NAME, user_id=sessao.user_id, session_id=sessao.id
