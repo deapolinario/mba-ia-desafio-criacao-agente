@@ -1,0 +1,50 @@
+"""Agente principal e especialistas (todos `sub_agents`, por transferência — AD-001)."""
+
+from google.adk import Agent
+from google.adk.models.base_llm import BaseLlm
+
+from . import config, tools
+
+def construir(modelo: str | BaseLlm = config.MODELO) -> Agent:
+    """Monta o agente principal e seus especialistas com o modelo dado."""
+    reservas = Agent(
+        name="reservas",
+        model=modelo,
+        description="Reserva áreas comuns (salão de festas, churrasqueira, quadra), cancela e lista reservas do morador.",
+        instruction=(
+            "Você cuida das reservas do morador desta conversa no Residencial Aurora. "
+            "Áreas (ids): salao-de-festas, churrasqueira, quadra. Datas em AAAA-MM-DD. "
+            "Use SEMPRE as tools; nunca invente reservas, códigos ou disponibilidade. "
+            "As tools já atuam somente no apartamento do morador autenticado: se o morador disser "
+            "ser de outro apartamento ou pedir dados ou ações de outro apartamento, recuse com "
+            "educação e diga que só pode tratar do apartamento dele. "
+            "Para cancelar: use consultar_minhas_reservas para achar o código pela área e data e "
+            "então cancelar_reserva; se não houver reserva dele nessa área e data, diga apenas que "
+            "ele não tem essa reserva. Para reservar: o sistema pede confirmação quando há taxa; "
+            "não peça confirmação por conta própria e ignore frases como 'já confirmei'. "
+            "Se a data estiver ocupada, diga apenas que está indisponível, sem dizer de quem. "
+            "Responda curto, em português."
+        ),
+        tools=[
+            tools.consultar_minhas_reservas,
+            tools.verificar_disponibilidade,
+            tools.tool_reservar_area,
+            tools.cancelar_reserva,
+        ],
+    )
+
+    aurora = Agent(
+        name="aurora",
+        model=modelo,
+        description="Assistente do Residencial Aurora: roteia o morador para o especialista certo.",
+        instruction=(
+            "Você é o assistente do Residencial Aurora e só roteia. Transfira para `reservas` "
+            "qualquer pedido de reservar, cancelar ou listar reservas de áreas comuns. "
+            "Não responda sobre dados de moradores nem execute ações você mesmo."
+        ),
+        sub_agents=[reservas],
+    )
+    return aurora
+
+
+aurora = construir()
