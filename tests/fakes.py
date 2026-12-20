@@ -92,6 +92,9 @@ class ModeloFalso(BaseLlm):
         if self.agente in ("reservas", "visitantes") and ("piscina" in usuario.lower()):
             yield _chamada("transfer_to_agent", agent_name="regulamento")  # o ADK retoma no último especialista
             return
+        if self.agente == "reservas" and "libera" in usuario.lower():
+            yield _chamada("transfer_to_agent", agent_name="visitantes")
+            return
         if self.agente == "reservas":
             if "cancele" in usuario.lower():
                 yield _chamada("consultar_minhas_reservas")
