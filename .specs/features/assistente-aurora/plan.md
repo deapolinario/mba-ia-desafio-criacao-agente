@@ -2,7 +2,7 @@
 
 **Approved**: 2026-12-20 - user: "sim, aprovo o plano, pode começar pela S1"
 **Settled mid-build:** none
-**Review:** <pending>
+**Review:** sent at 53ec88c
 **Fix pass:** <pending>
 **Break the plan:** round 1 - critical: 1, high: 2 - (1) `area`/`data` vindos do modelo sem validação furavam a cobrança e o índice único: agora `Literal` de ids, data ISO estrita, portão que falha fechado (critério 29); (2) aprovação consumida antes da execução: rota de confirmações captura falha do modelo e devolve 200 com texto fixo (critério 30); (3) visitante duplicado estourava 500: vira "já autorizado" (critério 31)
 
