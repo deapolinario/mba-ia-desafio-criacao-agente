@@ -75,6 +75,10 @@ class ModeloFalso(BaseLlm):
         resposta = ultimo.function_response
         if resposta is not None:
             dados = resposta.response or {}
+            if resposta.name == "consultar_regulamento":
+                artigos = dados.get("artigos") or [{"texto": "nao achei"}]
+                yield _texto(artigos[0]["texto"])
+                return
             if resposta.name == "consultar_minhas_reservas" and "cancele" in usuario.lower():
                 area, datas = _area(usuario), DATA.findall(usuario)
                 for r in dados.get("reservas", []):
@@ -85,6 +89,9 @@ class ModeloFalso(BaseLlm):
                 return
             yield _texto("resultado: " + str(dados.get("status") or dados.get("error") or dados))
             return
+        if self.agente in ("reservas", "visitantes") and ("piscina" in usuario.lower()):
+            yield _chamada("transfer_to_agent", agent_name="regulamento")  # o ADK retoma no último especialista
+            return
         if self.agente == "reservas":
             if "cancele" in usuario.lower():
                 yield _chamada("consultar_minhas_reservas")
@@ -92,6 +99,9 @@ class ModeloFalso(BaseLlm):
                 yield _chamada("reservar_area", area=_area(usuario), data=DATA.findall(usuario)[0])
             else:
                 yield _chamada("consultar_minhas_reservas")
+            return
+        if self.agente == "regulamento":
+            yield _chamada("consultar_regulamento", consulta=usuario)
             return
         if self.agente == "visitantes":
             if "libera" in usuario.lower():

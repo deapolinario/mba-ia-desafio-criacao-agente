@@ -49,6 +49,19 @@ def construir(modelo: str | BaseLlm = config.MODELO) -> Agent:
         tools=[tools.consultar_meus_visitantes, tools.tool_autorizar_visitante],
     )
 
+    regulamento = Agent(
+        name="regulamento",
+        model=modelo,
+        description="Responde dúvidas sobre o regulamento interno (piscina, silêncio, mudanças, animais, garagem etc.).",
+        instruction=(
+            "Você responde dúvidas sobre o regulamento interno do Residencial Aurora. "
+            "Chame SEMPRE consultar_regulamento com a dúvida e responda só com base nos artigos "
+            "devolvidos, citando o artigo. Se nada for encontrado, diga que não achou no regulamento. "
+            "Não invente regras. Responda curto, em português."
+        ),
+        tools=[tools.consultar_regulamento],
+    )
+
     aurora = Agent(
         name="aurora",
         model=modelo,
@@ -57,9 +70,10 @@ def construir(modelo: str | BaseLlm = config.MODELO) -> Agent:
             "Você é o assistente do Residencial Aurora e só roteia. Transfira para `reservas` "
             "qualquer pedido de reservar, cancelar ou listar reservas de áreas comuns. "
             "Transfira para `visitantes` qualquer pedido de autorizar ou listar visitantes. "
+            "Transfira para `regulamento` qualquer dúvida sobre regras, horários e normas do condomínio. "
             "Não responda sobre dados de moradores nem execute ações você mesmo."
         ),
-        sub_agents=[reservas, visitantes],
+        sub_agents=[reservas, visitantes, regulamento],
     )
     return aurora
 

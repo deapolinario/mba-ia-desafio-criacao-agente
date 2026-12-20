@@ -14,6 +14,7 @@ from typing import Literal
 
 from google.adk.tools import FunctionTool, ToolContext
 
+from . import regulamento as reg
 from . import repositorio as repo
 
 AreaId = Literal[repo.ids_de_areas()]  # enum dos ids de dados/areas.json
@@ -127,6 +128,18 @@ async def autorizar_visitante(nome: str, data: str, tool_context: ToolContext) -
         return await asyncio.to_thread(repo.autorizar_visitante, apt, nome, data)
     except Exception:
         return {"status": "erro", "motivo": "falha ao autorizar"}
+
+
+def consultar_regulamento(consulta: str) -> dict:
+    """Busca no regulamento interno do Residencial Aurora e devolve os artigos relevantes.
+
+    Args:
+        consulta: a dúvida do morador em poucas palavras (ex.: "horário da piscina aos domingos").
+
+    Returns:
+        dict com `capitulo` e `artigos` ({artigo, texto}); responda só com base neles.
+    """
+    return reg.buscar(consulta)
 
 
 class ToolComConfirmacao(FunctionTool):
