@@ -60,3 +60,21 @@ def test_c6_versao_exata_do_adk_fixada():
 
 def test_area_e_enum_dos_ids_do_arquivo():
     assert set(AreaId.__args__) == set(repositorio.ids_de_areas())
+
+
+def test_aurora_model_do_dotenv_vale(tmp_path):
+    """Achado da revisão: AURORA_MODEL no .env era ignorado (o .env era lido tarde demais)."""
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    env_file = tmp_path / ".env"
+    env_file.write_text("AURORA_MODEL=modelo-do-env\n")
+    ambiente = {k: v for k, v in os.environ.items() if k != "AURORA_MODEL"}
+    ambiente["AURORA_ENV"] = str(env_file)
+    saida = subprocess.run(
+        [sys.executable, "-c", "import aurora.api; from aurora import config; print(config.MODELO)"],
+        cwd=Path(__file__).parent.parent, env=ambiente, capture_output=True, text=True,
+    )
+    assert saida.stdout.strip().splitlines()[-1] == "modelo-do-env", saida.stderr[-500:]
