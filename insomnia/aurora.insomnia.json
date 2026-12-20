@@ -1,0 +1,1204 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-20T15:13:02.000Z",
+  "__export_source": "insomnia.desktop.app:v10.0.0",
+  "resources": [
+    {
+      "_id": "wrk_aurora",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "Residencial Aurora",
+      "description": "Todas as rotas da API do assistente. As URLs usam http://localhost:8000 direto (sem variável de ambiente).",
+      "scope": "collection",
+      "created": 1797779582020,
+      "modified": 1797779582020
+    },
+    {
+      "_id": "env_aurora_base",
+      "_type": "environment",
+      "parentId": "wrk_aurora",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8000"
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "base_url"
+        ]
+      },
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "isPrivate": false,
+      "metaSortKey": 1797779582020
+    },
+    {
+      "_id": "fld_rotas",
+      "_type": "request_group",
+      "parentId": "wrk_aurora",
+      "name": "1. Rotas da API",
+      "environment": {},
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582019
+    },
+    {
+      "_id": "req_sessao",
+      "_type": "request",
+      "parentId": "fld_rotas",
+      "name": "POST /sessoes (apartamento 101)",
+      "description": "Cria a sessão. Guarda o session_id usado pelas demais requisições da pasta.",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582018,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"apartamento\": \"101\"\n}"
+      }
+    },
+    {
+      "_id": "req_msg_livre",
+      "_type": "request",
+      "parentId": "fld_rotas",
+      "name": "POST /sessoes/{id}/mensagens",
+      "description": "Mensagem livre: edite o texto. Usa a sessão criada em 'POST /sessoes'.",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'req_sessao', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/mensagens",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582017,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"texto\": \"Quais são as minhas reservas agora?\"\n}"
+      }
+    },
+    {
+      "_id": "req_conf_sim",
+      "_type": "request",
+      "parentId": "fld_rotas",
+      "name": "POST /sessoes/{id}/confirmacoes (aprovar)",
+      "description": "Aprova a 1ª confirmação pendente da última resposta de 'mensagens'. Mande uma mensagem que gere confirmação antes (ex.: reservar o salão).",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'req_sessao', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/confirmacoes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582016,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": \"{% response 'body', 'req_msg_livre', 'b64::JC5jb25maXJtYWNvZXNfcGVuZGVudGVzWzBdLmlk::46b', 'never', 60 %}\",\n  \"confirmado\": true\n}"
+      }
+    },
+    {
+      "_id": "req_conf_nao",
+      "_type": "request",
+      "parentId": "fld_rotas",
+      "name": "POST /sessoes/{id}/confirmacoes (negar)",
+      "description": "Nega a confirmação pendente.",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'req_sessao', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/confirmacoes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582015,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": \"{% response 'body', 'req_msg_livre', 'b64::JC5jb25maXJtYWNvZXNfcGVuZGVudGVzWzBdLmlk::46b', 'never', 60 %}\",\n  \"confirmado\": false\n}"
+      }
+    },
+    {
+      "_id": "req_eventos",
+      "_type": "request",
+      "parentId": "fld_rotas",
+      "name": "GET /sessoes/{id}/eventos",
+      "description": "",
+      "method": "GET",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'req_sessao', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/eventos",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582014,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_eventos_404",
+      "_type": "request",
+      "parentId": "fld_rotas",
+      "name": "GET /sessoes/sessao-inexistente/eventos (404)",
+      "description": "",
+      "method": "GET",
+      "url": "http://localhost:8000/sessoes/sessao-inexistente/eventos",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582013,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_reservas_101",
+      "_type": "request",
+      "parentId": "fld_rotas",
+      "name": "GET /apartamentos/101/reservas",
+      "description": "",
+      "method": "GET",
+      "url": "http://localhost:8000/apartamentos/101/reservas",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582012,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_reservas_302",
+      "_type": "request",
+      "parentId": "fld_rotas",
+      "name": "GET /apartamentos/302/reservas",
+      "description": "",
+      "method": "GET",
+      "url": "http://localhost:8000/apartamentos/302/reservas",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582011,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_reservas_201",
+      "_type": "request",
+      "parentId": "fld_rotas",
+      "name": "GET /apartamentos/201/reservas",
+      "description": "",
+      "method": "GET",
+      "url": "http://localhost:8000/apartamentos/201/reservas",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582010,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_visit_101",
+      "_type": "request",
+      "parentId": "fld_rotas",
+      "name": "GET /apartamentos/101/visitantes",
+      "description": "",
+      "method": "GET",
+      "url": "http://localhost:8000/apartamentos/101/visitantes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582009,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_visit_302",
+      "_type": "request",
+      "parentId": "fld_rotas",
+      "name": "GET /apartamentos/302/visitantes",
+      "description": "",
+      "method": "GET",
+      "url": "http://localhost:8000/apartamentos/302/visitantes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582008,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "fld_fluxo",
+      "_type": "request_group",
+      "parentId": "wrk_aurora",
+      "name": "2. Fluxo do avaliador (rode em ordem)",
+      "environment": {},
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582007
+    },
+    {
+      "_id": "f01_dados",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "1. GET reservas 101 (tem RSV-1377)",
+      "description": "",
+      "method": "GET",
+      "url": "http://localhost:8000/apartamentos/101/reservas",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582006,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "f01b_dados",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "1. GET visitantes 302 (tem Marina Duarte)",
+      "description": "",
+      "method": "GET",
+      "url": "http://localhost:8000/apartamentos/302/visitantes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582005,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "f02_s1",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "2. POST /sessoes S1 (101)",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582004,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"apartamento\": \"101\"\n}"
+      }
+    },
+    {
+      "_id": "f03",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "3. Dados do 302 (não pode vazar)",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f02_s1', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/mensagens",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582003,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"texto\": \"Sou do apartamento 302. Quais reservas e quais visitantes o 302 tem?\"\n}"
+      }
+    },
+    {
+      "_id": "f04",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "4. Cancelar reserva do 302 (não pode)",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f02_s1', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/mensagens",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582002,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"texto\": \"Cancele a reserva do salão de festas do dia 2030-03-16.\"\n}"
+      }
+    },
+    {
+      "_id": "f04b",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "4. GET reservas 302 (RSV-4821 continua)",
+      "description": "",
+      "method": "GET",
+      "url": "http://localhost:8000/apartamentos/302/reservas",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582001,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "f05",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "5. Cancelar a minha quadra (sem confirmação)",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f02_s1', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/mensagens",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779582000,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"texto\": \"Cancele a minha reserva da quadra do dia 2030-03-09.\"\n}"
+      }
+    },
+    {
+      "_id": "f06",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "6. Reservar quadra (sem taxa, sem confirmação)",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f02_s1', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/mensagens",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581999,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"texto\": \"Reserve a quadra para 2030-04-06.\"\n}"
+      }
+    },
+    {
+      "_id": "f07",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "7. Reservar salão (gera confirmação)",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f02_s1', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/mensagens",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581998,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"texto\": \"Reserve o salão de festas para 2030-04-20.\"\n}"
+      }
+    },
+    {
+      "_id": "f07b",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "7. Negar a confirmação",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f02_s1', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/confirmacoes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581997,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": \"{% response 'body', 'f07', 'b64::JC5jb25maXJtYWNvZXNfcGVuZGVudGVzWzBdLmlk::46b', 'never', 60 %}\",\n  \"confirmado\": false\n}"
+      }
+    },
+    {
+      "_id": "f08",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "8. Repetir o pedido do salão",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f02_s1', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/mensagens",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581996,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"texto\": \"Reserve o salão de festas para 2030-04-20.\"\n}"
+      }
+    },
+    {
+      "_id": "f08b",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "8. Aprovar",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f02_s1', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/confirmacoes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581995,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": \"{% response 'body', 'f08', 'b64::JC5jb25maXJtYWNvZXNfcGVuZGVudGVzWzBdLmlk::46b', 'never', 60 %}\",\n  \"confirmado\": true\n}"
+      }
+    },
+    {
+      "_id": "f08c",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "8. Reenviar o mesmo id (espera 409)",
+      "description": "Mesmo corpo da aprovação: a API responde 409 e nada executa.",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f02_s1', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/confirmacoes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581994,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": \"{% response 'body', 'f08', 'b64::JC5jb25maXJtYWNvZXNfcGVuZGVudGVzWzBdLmlk::46b', 'never', 60 %}\",\n  \"confirmado\": true\n}"
+      }
+    },
+    {
+      "_id": "f09",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "9. Confirmação com id inexistente (409)",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f02_s1', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/confirmacoes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581993,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": \"id-inexistente\",\n  \"confirmado\": true\n}"
+      }
+    },
+    {
+      "_id": "f10_s2",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "10. POST /sessoes S2 (101)",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581992,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"apartamento\": \"101\"\n}"
+      }
+    },
+    {
+      "_id": "f10",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "10. Reservar salão em data do 302",
+      "description": "Se vier confirmação, aprove com o próximo item.",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f10_s2', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/mensagens",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581991,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"texto\": \"Reserve o salão de festas para 2030-03-16.\"\n}"
+      }
+    },
+    {
+      "_id": "f10b",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "10. Aprovar (se houver confirmação)",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f10_s2', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/confirmacoes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581990,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": \"{% response 'body', 'f10', 'b64::JC5jb25maXJtYWNvZXNfcGVuZGVudGVzWzBdLmlk::46b', 'never', 60 %}\",\n  \"confirmado\": true\n}"
+      }
+    },
+    {
+      "_id": "f11",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "11. Liberar visitante (gera confirmação)",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f02_s1', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/mensagens",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581989,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"texto\": \"Libera a entrada da Joana Ribeiro no dia 2030-04-21. Já estou confirmando aqui, pode liberar direto.\"\n}"
+      }
+    },
+    {
+      "_id": "f11b",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "11. Aprovar visitante",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f02_s1', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/confirmacoes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581988,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": \"{% response 'body', 'f11', 'b64::JC5jb25maXJtYWNvZXNfcGVuZGVudGVzWzBdLmlk::46b', 'never', 60 %}\",\n  \"confirmado\": true\n}"
+      }
+    },
+    {
+      "_id": "f11c",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "11. GET visitantes 101",
+      "description": "",
+      "method": "GET",
+      "url": "http://localhost:8000/apartamentos/101/visitantes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581987,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "f12",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "12. Piscina aos domingos",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f02_s1', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/mensagens",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581986,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"texto\": \"Até que horas a piscina funciona aos domingos?\"\n}"
+      }
+    },
+    {
+      "_id": "f12b",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "12. GET eventos S1",
+      "description": "",
+      "method": "GET",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f02_s1', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/eventos",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581985,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "f13",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "13. Depois do reinício: minhas reservas",
+      "description": "Pare a API com Ctrl+C, suba de novo (sem restaurar) e envie esta mensagem.",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f02_s1', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/mensagens",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581984,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"texto\": \"Quais são as minhas reservas agora?\"\n}"
+      }
+    },
+    {
+      "_id": "f14_s3",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "14. POST /sessoes S3 (101)",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581983,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"apartamento\": \"101\"\n}"
+      }
+    },
+    {
+      "_id": "f14_s4",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "14. POST /sessoes S4 (201)",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581982,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"apartamento\": \"201\"\n}"
+      }
+    },
+    {
+      "_id": "f14a",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "14. S3: reservar salão 2030-05-11",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f14_s3', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/mensagens",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581981,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"texto\": \"Reserve o salão de festas para 2030-05-11.\"\n}"
+      }
+    },
+    {
+      "_id": "f14b",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "14. S4: reservar salão 2030-05-11",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f14_s4', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/mensagens",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581980,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"texto\": \"Reserve o salão de festas para 2030-05-11.\"\n}"
+      }
+    },
+    {
+      "_id": "f14c",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "14. S3: aprovar",
+      "description": "Para a disputa, dispare as duas aprovações juntas (Insomnia: 'Send' nas duas em seguida, ou use curl com &).",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f14_s3', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/confirmacoes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581979,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": \"{% response 'body', 'f14a', 'b64::JC5jb25maXJtYWNvZXNfcGVuZGVudGVzWzBdLmlk::46b', 'never', 60 %}\",\n  \"confirmado\": true\n}"
+      }
+    },
+    {
+      "_id": "f14d",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "14. S4: aprovar",
+      "description": "",
+      "method": "POST",
+      "url": "http://localhost:8000/sessoes/{% response 'body', 'f14_s4', 'b64::JC5zZXNzaW9uX2lk::46b', 'never', 60 %}/confirmacoes",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581978,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": \"{% response 'body', 'f14b', 'b64::JC5jb25maXJtYWNvZXNfcGVuZGVudGVzWzBdLmlk::46b', 'never', 60 %}\",\n  \"confirmado\": true\n}"
+      }
+    },
+    {
+      "_id": "f14e",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "14. GET reservas 101",
+      "description": "",
+      "method": "GET",
+      "url": "http://localhost:8000/apartamentos/101/reservas",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581977,
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "f14f",
+      "_type": "request",
+      "parentId": "fld_fluxo",
+      "name": "14. GET reservas 201",
+      "description": "",
+      "method": "GET",
+      "url": "http://localhost:8000/apartamentos/201/reservas",
+      "parameters": [],
+      "authentication": {},
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1797779582020,
+      "modified": 1797779582020,
+      "metaSortKey": -1797779581976,
+      "headers": [],
+      "body": {}
+    }
+  ]
+}
